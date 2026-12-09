@@ -10,7 +10,7 @@ A fast, private, self-hostable media workspace. Paste a link, pick a format, sav
 Built with plain HTML, CSS and ES modules on the front end, and Node.js and FFmpeg on the back end.
 **No frontend build step. Two runtime dependencies.**
 
-> **Just want to use it?** Download the desktop app for Windows, macOS (Apple Silicon) or Linux from the [latest release](https://github.com/10k11/flux/releases/latest). No setup needed.
+> **Just want to use it?** Download the desktop app for Windows, macOS (Apple Silicon) or Linux from the [latest release](https://github.com/10k11/flux/releases/latest). No setup needed. See the [desktop app documentation](desktop/README.md) for what to expect on first launch.
 
 > **Want to contribute?** Pick a [good first issue](https://github.com/10k11/flux/labels/good%20first%20issue), say hi in [Discussions](https://github.com/10k11/flux/discussions), and open a PR. Setup takes about a minute: `npm ci && npm run setup && npm run dev`.
 
