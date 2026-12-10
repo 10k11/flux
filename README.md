@@ -372,3 +372,7 @@ Flux is a tool. **You are responsible for how you use it.** Only save media you 
 [MIT](LICENSE) © Lokii. Built by [lokii.dev](https://lokii.dev).
 
 <div align="center"><sub>If Flux is useful to you, a ⭐ helps others find it.</sub></div>
+
+## Contributors
+
+- @h3n1x0s
