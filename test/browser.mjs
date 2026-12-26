@@ -166,9 +166,20 @@ await page.locator("#permission").check();
 await page.locator("#quality").selectOption("720");
 await page.locator("#download-button").click();
 await page.locator("#all-jobs .job-row").waitFor();
+const toast = page.locator("#toast");
+assert.equal(await toast.getAttribute("role"), "status");
+assert.equal(await toast.textContent(), "Added to your downloads.");
 assert.equal(posted.mode, "preview");
 assert.equal(posted.options.quality, "720");
 assert.equal(posted.authorized, true);
+jobs[0] = { ...jobs[0], status: "failed" };
+await page
+  .getByRole("alert")
+  .filter({ hasText: "A download failed" })
+  .waitFor();
+const dismiss = page.getByRole("button", { name: "Dismiss", exact: true });
+await dismiss.press("Enter");
+await toast.waitFor({ state: "hidden" });
 jobs[0] = {
   ...jobs[0],
   status: "completed",
@@ -184,6 +195,8 @@ jobs[0] = {
 };
 await page.locator("#all-jobs .save-button").waitFor();
 assert.match(await page.locator("#all-jobs").innerText(), /Preview ready/);
+assert.equal(await toast.getAttribute("role"), "status");
+assert.equal(await toast.textContent(), "Your media is ready to save.");
 await page.screenshot({
   path: "flux/test-results/library.png",
   fullPage: true,

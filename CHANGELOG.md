@@ -2,6 +2,12 @@
 
 All notable changes are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/); versioning follows [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Error notifications announce as alerts and stay visible for 15 seconds. All notifications can be dismissed and stay open while hovered or focused.
+
 ## [1.0.0] - 2026-11-07
 
 ### Added
