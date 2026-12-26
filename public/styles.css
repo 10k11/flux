@@ -1670,6 +1670,10 @@ code {
   border-radius: 4px;
 }
 .toast {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-wrap: anywhere;
   position: fixed;
   bottom: 24px;
   left: calc(50% + var(--sidebar) / 2);
@@ -1683,6 +1687,16 @@ code {
   font-size: 13px;
   max-width: calc(100vw - 32px);
   width: max-content;
+}
+#dismiss-toast {
+  flex: none;
+  min-height: 32px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#dismiss-toast:focus-visible {
+  outline-color: currentColor;
 }
 .spinning svg {
   animation: spin 1s linear infinite;

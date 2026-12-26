@@ -660,7 +660,10 @@
         </button>
       </div>
     </dialog>
-    <div id="toast" class="toast" role="status" hidden></div>
+    <div class="toast" id="toast-container" hidden>
+      <div id="toast" role="status"></div>
+      <button id="dismiss-toast" type="button">Dismiss</button>
+    </div>
     <div class="theme-flash" id="theme-flash" aria-hidden="true" hidden></div>
   </body>
 </html>
