@@ -2567,3 +2567,65 @@ body[data-source="x"] .download-panel {
   color: #b45309;
   font-weight: 600;
 }
+
+/* Theme preference */
+.theme-preference {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 208px;
+  padding: 0 18px 12px;
+  font-size: 13px;
+}
+.theme-preference select {
+  width: auto;
+  min-height: 36px;
+  margin-left: auto;
+}
+@media (min-width: 801px) {
+  .theme-preference > :not([data-icon]) {
+    opacity: 0;
+    transition: opacity 140ms;
+  }
+  .sidebar:hover .theme-preference > *,
+  .sidebar:focus-within .theme-preference > * {
+    opacity: 1;
+  }
+}
+body[data-theme-mode="dark"] {
+  color-scheme: dark;
+  --subtle: var(--muted);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --success: #5cc79b;
+  --error: #ff9a9a;
+  --warning: #e5b066;
+}
+body[data-theme-mode="dark"]
+  :is(
+    .page-heading h1 > span:not(.accent),
+    .panel-step > span,
+    .input-icon,
+    .source-strip strong,
+    .empty-icon,
+    .media-thumb,
+    .platform-brand,
+    .expiry-note:not(.urgent)
+  ),
+body[data-theme-mode="dark"] .url-control textarea::placeholder {
+  color: var(--muted);
+}
+body[data-theme-mode="dark"]
+  :is(.paste-button, .empty-icon, .account-menu, .skip-link, dialog) {
+  background: var(--surface);
+}
+body[data-theme-mode="dark"] :is(.filters button.active, .progress-track),
+body[data-theme-mode="dark"] .progress-track::-webkit-progress-bar {
+  background: var(--tint);
+}
+body[data-theme-mode="dark"] .notice.error {
+  color: #ffb4b4;
+  background: #3a1f21;
+}
+body[data-theme-mode="dark"] .expiry-note.urgent {
+  color: var(--warning);
+}

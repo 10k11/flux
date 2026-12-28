@@ -61,12 +61,24 @@ assert.equal(
   0,
 );
 assert.equal(await page.locator(".brand").innerText(), "flux.");
+const themeMode = () => page.locator("body").getAttribute("data-theme-mode");
+assert.equal(await themeMode(), "light");
+await page.emulateMedia({ colorScheme: "dark" });
+await page.locator('body[data-theme-mode="dark"]').waitFor();
+await page.locator("#theme-preference").selectOption("light");
+assert.equal(await themeMode(), "light");
+await page.emulateMedia({ colorScheme: "light" });
+await page.locator("#theme-preference").selectOption("dark");
+await page.reload();
+await page.locator('body[data-theme-mode="dark"]').waitFor();
+assert.equal(await page.locator("#theme-preference").inputValue(), "dark");
 await page.locator("#media-url").fill("https://youtu.be/abc123");
 assert.equal(await page.locator("body").getAttribute("data-source"), "youtube");
 assert.equal(
   await page.locator("body").getAttribute("data-theme-mode"),
   "light",
 );
+await page.locator("#theme-preference").selectOption("auto");
 assert.equal(await page.locator("#source-identity").count(), 0);
 assert.equal(await page.locator("#theme-flash").isHidden(), false);
 assert.equal(await page.locator("#theme-flash").innerText(), "");

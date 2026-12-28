@@ -71,7 +71,7 @@ Guest previews are produced by FFmpeg on the server. Flux probes the real durati
 
 ### Source-aware interface
 
-Paste a link and the whole workspace re-themes to match the platform (surface, type, controls and colour tokens) with a single bottom-up colour sweep. TikTok and X get a dark treatment, the rest get distinct light ones. Mixed batches and unknown URLs keep the Flux default, and the sweep is disabled for users who prefer reduced motion.
+Paste a link and the whole workspace re-themes to match the platform (surface, type, controls and colour tokens) with a single bottom-up colour sweep. TikTok and X get a dark treatment, the rest get distinct light ones. Mixed batches and unknown URLs keep the Flux default, which follows the **Theme** choice in the sidebar (Auto, Light or Dark; Auto follows the system setting), and the sweep is disabled for users who prefer reduced motion.
 
 ### 15 supported source families
 
@@ -345,7 +345,7 @@ Ideas welcome via [issues](https://github.com/10k11/flux/issues). Current thinki
 - [ ] SQLite storage and a shared queue for multi-instance deployments
 - [ ] Optional additional OAuth providers
 - [ ] Thumbnails in lookup results and the library
-- [ ] Light/dark preference toggle independent of source theming
+- [x] Light/dark preference toggle independent of source theming
 - [ ] Internationalisation
 - [ ] Prometheus metrics endpoint
 
