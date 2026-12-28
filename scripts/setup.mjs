@@ -1,5 +1,5 @@
 ﻿// Downloads tools into this project only. Existing system tools are not modified.
-import { mkdir, writeFile, readFile, readdir, copyFile, chmod } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, readdir, copyFile, chmod, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -29,6 +29,8 @@ async function installAsset(repo,name) {
 async function findFile(dir,name) {
   for(const e of await readdir(dir,{withFileTypes:true})) {const p=path.join(dir,e.name);if(e.isFile()&&e.name===name)return p;if(e.isDirectory()){const found=await findFile(p,name);if(found)return found;}}
 }
+const works=command=>spawnSync(command,['-version'],{stdio:'ignore'}).status===0;
+const linuxHint='Install FFmpeg with your package manager (Debian/Ubuntu: "sudo apt install ffmpeg", Fedora: "sudo dnf install ffmpeg-free", Arch: "sudo pacman -S ffmpeg", Alpine: "apk add ffmpeg"), then restart Flux.';
 try {
   if(process.platform==='win32') {
     const name=process.arch==='arm64'?'yt-dlp_arm64.exe':'yt-dlp.exe';const downloaded=await installAsset('yt-dlp/yt-dlp',name);if(name!=='yt-dlp.exe')await copyFile(downloaded,path.join(bin,'yt-dlp.exe'));
@@ -43,7 +45,22 @@ try {
   } else {
     const name=process.platform==='darwin'?'yt-dlp_macos':process.arch==='arm64'?'yt-dlp_linux_aarch64':'yt-dlp_linux';
     const downloaded=await installAsset('yt-dlp/yt-dlp',name);await copyFile(downloaded,path.join(bin,'yt-dlp'));await chmod(path.join(bin,'yt-dlp'),0o755);
-    const check=spawnSync('ffmpeg',['-version'],{stdio:'ignore'});if(check.status!==0)throw new Error('yt-dlp installed. Install FFmpeg with your system package manager, then restart Flux.');
+    if(!['ffmpeg','ffprobe'].every(works)) {
+      if(process.platform==='darwin')throw new Error('yt-dlp installed. FFmpeg is still missing: run "brew install ffmpeg" (Homebrew) or "sudo port install ffmpeg" (MacPorts), then restart Flux.');
+      if(!['x64','arm64'].includes(process.arch))throw new Error(`yt-dlp installed. ${linuxHint}`);
+      const archive=await installAsset('BtbN/FFmpeg-Builds',`ffmpeg-master-latest-linux${process.arch==='arm64'?'arm64':'64'}-gpl.tar.xz`);
+      const extract=path.join(bin,'ffmpeg-extracted');await mkdir(extract,{recursive:true});
+      try {
+        if(spawnSync('tar',['-xJf',archive,'-C',extract],{stdio:'inherit'}).status!==0)throw new Error(`yt-dlp installed. Could not extract FFmpeg. Install xz (package xz-utils or xz) and retry, or skip the download. ${linuxHint}`);
+        for(const name of ['ffmpeg','ffprobe']) {
+          const found=await findFile(extract,name);if(!found)throw new Error(`${name} not found in archive`);
+          await chmod(found,0o755);
+          // These builds need glibc, so they cannot start on Alpine. A broken copy in bin would hide a system FFmpeg.
+          if(!works(found))throw new Error(`yt-dlp installed. The downloaded FFmpeg does not run on this system. ${linuxHint}`);
+          await copyFile(found,path.join(bin,name));
+        }
+      } finally {await Promise.all([rm(extract,{recursive:true}),rm(archive)]);}
+    }
   }
   console.log('\nReady! Run npm start and open http://localhost:3000');
 } catch(e) {console.error('\nSetup could not finish:',e.message);console.error('Check your internet connection and retry npm run setup. You can also set YTDLP_PATH and FFMPEG_PATH to existing installations.');process.exitCode=1;}

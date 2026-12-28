@@ -140,13 +140,13 @@ The builds are unsigned, so Windows SmartScreen (**More info**, then **Run anywa
 
 ## 🚀 Quick start
 
-**Requirements:** Node.js **22.9+** (24 LTS recommended). `npm run setup` downloads the media engine for you (checksum-verified) and, on Windows x64, FFmpeg/FFprobe too. On macOS/Linux install FFmpeg with your package manager (`brew install ffmpeg`, `apt install ffmpeg`).
+**Requirements:** Node.js **22.9+** (24 LTS recommended). `npm run setup` downloads the media engine for you (checksum-verified) and, on Windows x64 and on Linux x64/arm64 without FFmpeg, FFmpeg/FFprobe too. On macOS install FFmpeg with `brew install ffmpeg`.
 
 ```sh
 git clone https://github.com/10k11/flux.git
 cd flux
 npm ci
-npm run setup     # fetches the media engine (and FFmpeg on Windows) into ./bin
+npm run setup     # fetches the media engine (and FFmpeg on Windows and Linux) into ./bin
 npm start
 ```
 
