@@ -268,6 +268,60 @@ function platformForUrl(value) {
     return null;
   }
 }
+const defaults = {
+  accent: "#22242a",
+  hover: "#111215",
+  tint: "#ebebee",
+  canvas: "#f7f7f5",
+  sidebar: "#f2f2ef",
+  surface: "#ffffff",
+  text: "#191919",
+  muted: "#686868",
+  border: "rgba(20,20,25,.09)",
+  displayFont:
+    "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  radius: "24px",
+  controlRadius: "12px",
+  contrast: "#ffffff",
+  button: "#22242a",
+  buttonHover: "#111215",
+  shadow: "0 8px 30px rgba(25,25,35,.045), 0 1px 3px rgba(25,25,35,.025)",
+};
+const darkDefaults = {
+  ...defaults,
+  accent: "#ececef",
+  hover: "#ffffff",
+  tint: "rgba(255,255,255,.1)",
+  canvas: "#141416",
+  sidebar: "#19191c",
+  surface: "#1f1f23",
+  text: "#f3f3f5",
+  muted: "#b0b0b6",
+  border: "rgba(255,255,255,.1)",
+  contrast: "#18181b",
+  button: "#eeeeef",
+  buttonHover: "#ffffff",
+  shadow: "0 18px 44px rgba(0,0,0,.32)",
+};
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+let themePreference = "auto";
+try {
+  const saved = localStorage.getItem("flux-theme");
+  if (["light", "dark"].includes(saved)) themePreference = saved;
+} catch {
+  // Storage can be blocked; the choice then lasts until the page is closed.
+}
+systemDark.addEventListener("change", updatePlatformTheme);
+$("theme-preference").value = themePreference;
+$("theme-preference").addEventListener("change", (event) => {
+  themePreference = event.target.value;
+  try {
+    localStorage.setItem("flux-theme", themePreference);
+  } catch {
+    // Same as above.
+  }
+  updatePlatformTheme();
+});
 let themeAnimation;
 const sourceNames = Object.fromEntries(
   sourceDomains.map(([id, hosts]) => [
@@ -350,30 +404,13 @@ function updatePlatformTheme() {
       : null;
   const prior = document.body.dataset.source || "default";
   const theme = sourceThemes[platform];
-  const defaults = {
-    accent: "#22242a",
-    hover: "#111215",
-    tint: "#ebebee",
-    canvas: "#f7f7f5",
-    sidebar: "#f2f2ef",
-    surface: "#ffffff",
-    text: "#191919",
-    muted: "#686868",
-    border: "rgba(20,20,25,.09)",
-    displayFont:
-      "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-    radius: "24px",
-    controlRadius: "12px",
-    contrast: "#ffffff",
-    button: "#22242a",
-    buttonHover: "#111215",
-    shadow: "0 8px 30px rgba(25,25,35,.045), 0 1px 3px rgba(25,25,35,.025)",
-  };
-  const value = theme || defaults;
+  const dark = theme
+    ? ["x", "tiktok"].includes(platform)
+    : themePreference === "dark" ||
+      (themePreference === "auto" && systemDark.matches);
+  const value = theme || (dark ? darkDefaults : defaults);
   document.body.dataset.source = platform || "default";
-  document.body.dataset.themeMode = ["x", "tiktok"].includes(platform)
-    ? "dark"
-    : "light";
+  document.body.dataset.themeMode = dark ? "dark" : "light";
   for (const [key, cssName] of Object.entries({
     accent: "--accent",
     hover: "--accent-hover",
