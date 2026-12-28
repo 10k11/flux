@@ -10,7 +10,7 @@ A self-hostable media workspace: paste a link, pick MP4/MP3, save offline. Node.
 
 ```sh
 npm ci                 # install
-npm run setup          # fetch the media engine (+ FFmpeg on Windows)
+npm run setup          # fetch the media engine (+ FFmpeg on Windows and Linux)
 npm run dev            # http://localhost:3000, auto-restart
 npm run check          # parse every module
 npm test               # node:test unit/integration (needs ffmpeg on PATH or in ./bin)
